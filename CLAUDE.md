@@ -85,3 +85,10 @@ These exist because of real bug reports (see CHANGELOG 2.1.0 / 2.2.x). Keep them
 * Cancelled orders (`oxstorno`) zero the delivery and payment costs and get a cancellation marker.
 * PDF generation must not fail when the shop logo file is missing.
 * Invoice date assignment must handle `oxbilldate` being `NULL` or `''`, not just `0000-00-00` — MySQL 8 strict mode rejects zero dates.
+
+## Claude Code GitHub Action
+
+`.github/workflows/claude.yml` lets you mention `@claude` in an issue or PR comment to have Claude implement changes, review, and open PRs. Two things it needs to actually run:
+
+* **Authentication.** The workflow authenticates with `claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}` — an OAuth token from a Claude Pro/Max subscription, generated locally with `claude setup-token` and stored as the repo secret `CLAUDE_CODE_OAUTH_TOKEN`. (Swap that line for `anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}` if you'd rather bill a metered Console API key.) A run that stays queued or fails to authenticate almost always means this secret is missing.
+* **Write permissions.** The `claude` job keeps `contents`/`pull-requests`/`issues: write` plus `id-token: write` so Claude can push a branch and open a PR — do not downgrade these to read-only, or "@claude implement X" can review but not commit.

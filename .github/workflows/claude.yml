@@ -34,7 +34,12 @@ jobs:
         id: claude
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Authenticated with a Claude Code OAuth token from a Pro/Max
+          # subscription (generated locally via `claude setup-token`), stored
+          # as the CLAUDE_CODE_OAUTH_TOKEN repository secret. To use a
+          # metered Anthropic Console API key instead, swap this line for
+          # `anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}`.
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
           # Optional: Customize the trigger phrase (default: @claude)
           # trigger_phrase: "/claude"
